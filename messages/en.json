@@ -2065,7 +2065,7 @@
     "finerHint": "The bar is replayed through its {base} bars, so whichever level the price reached first counts. For older dates without them, the worst case applies.",
     "noteTitle": "Every session is set up the same way",
     "noteStock": "A random stock on {exchanges}, hidden until you finish the session, with an average volume of at least {volume} shares a day and not one you have replayed already.",
-    "noteStart": "A random start date; dates stay hidden during the replay.",
+    "noteStart": "A random start date with at least {years} years of bars after it; dates stay hidden during the replay.",
     "noteBars": "Daily bars, starting with {balance} ₫.",
     "noteCosts": "A {fee}% fee on every trade and {tax}% tax on sales."
   },

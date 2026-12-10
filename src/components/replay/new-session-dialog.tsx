@@ -67,6 +67,7 @@ export function NewSessionDialog({
         initialBalance: SESSION_DEFAULTS.initialBalance,
         interval: SESSION_DEFAULTS.interval,
         startTime: null,
+        minYears: SESSION_DEFAULTS.minYears,
         hideDates: true,
         fillMode: 'WORST_CASE',
         costs: { feePct: SESSION_DEFAULTS.feePct, sellTaxPct: SESSION_DEFAULTS.sellTaxPct },
@@ -79,7 +80,7 @@ export function NewSessionDialog({
 
   const note = [
     t('noteStock', { exchanges: SESSION_DEFAULTS.exchanges.join(' & '), volume: number.format(SESSION_DEFAULTS.minAverageVolume) }),
-    t('noteStart'),
+    t('noteStart', { years: SESSION_DEFAULTS.minYears }),
     t('noteBars', { balance: number.format(Number(SESSION_DEFAULTS.initialBalance)) }),
     t('noteCosts', { fee: SESSION_DEFAULTS.feePct, tax: SESSION_DEFAULTS.sellTaxPct }),
   ];

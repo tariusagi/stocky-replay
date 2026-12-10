@@ -131,7 +131,7 @@ export function randomStartRange(
   const range = replayStartRange(symbol, interval, now);
   if (!range) return null;
   const last = Math.max(...usableBases(symbol, interval).map((b) => b.lastTime));
-  const max = Math.min(range.max, alignToInterval(Math.min(now, last) - years * 365 * 86_400_000, interval));
+  const max = Math.min(range.max, alignToInterval(Math.min(now, last) - years * 365.25 * 86_400_000, interval));
   return max >= range.min ? { min: range.min, max } : null;
 }
 

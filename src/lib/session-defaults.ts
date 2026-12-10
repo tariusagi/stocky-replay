@@ -4,6 +4,8 @@ export const SESSION_DEFAULTS = {
   minAverageVolume: 100_000,
   initialBalance: '1000000000',
   interval: '1d' as const,
+  /** A random start leaves at least this many years of bars to play forward. */
+  minYears: 5,
   feePct: 0.15,
   sellTaxPct: 0.1,
 } as const;

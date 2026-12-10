@@ -2065,7 +2065,7 @@
     "finerHint": "Nến được phát lại qua các nến {base} bên trong, nên mức giá nào chạm trước sẽ được tính. Với những ngày cũ không có dữ liệu này, áp dụng trường hợp xấu nhất.",
     "noteTitle": "Mọi phiên đều được thiết lập giống nhau",
     "noteStock": "Một cổ phiếu ngẫu nhiên trên {exchanges}, được ẩn cho đến khi bạn kết thúc phiên, có khối lượng trung bình ít nhất {volume} cổ phiếu mỗi ngày và chưa từng phát lại.",
-    "noteStart": "Ngày bắt đầu ngẫu nhiên; ngày được ẩn trong lúc phát lại.",
+    "noteStart": "Ngày bắt đầu ngẫu nhiên, còn ít nhất {years} năm nến phía sau; ngày được ẩn trong lúc phát lại.",
     "noteBars": "Nến ngày, bắt đầu với {balance} ₫.",
     "noteCosts": "Phí {fee}% cho mỗi giao dịch và thuế {tax}% khi bán."
   },
