@@ -2031,7 +2031,7 @@
     "resetTitle": "Reset session",
     "resetWarning": "This clears every trade, order, drawing and the progress so far, and starts again from a new start. The name, indicators and chart type stay.",
     "name": "Name",
-    "defaultName": "{symbol} replay",
+    "defaultName": "Random replay",
     "symbol": "Symbol",
     "historyFrom": "history from {date}",
     "initialBalance": "Initial balance",
@@ -2062,7 +2062,12 @@
     "start": "Start replay",
     "resetConfirm": "Reset session",
     "finer": "{base} bars",
-    "finerHint": "The bar is replayed through its {base} bars, so whichever level the price reached first counts. For older dates without them, the worst case applies."
+    "finerHint": "The bar is replayed through its {base} bars, so whichever level the price reached first counts. For older dates without them, the worst case applies.",
+    "noteTitle": "Every session is set up the same way",
+    "noteStock": "A random stock on {exchanges}, hidden until you finish the session, with an average volume of at least {volume} shares a day and not one you have replayed already.",
+    "noteStart": "A random start date; dates stay hidden during the replay.",
+    "noteBars": "Daily bars, starting with {balance} ₫.",
+    "noteCosts": "A {fee}% fee on every trade and {tax}% tax on sales."
   },
   "ReplaySessions": {
     "comment": "Comment",
@@ -2083,7 +2088,7 @@
     "newSession": "+ New session",
     "emptyArchive": "The replay archive is empty, so there is nothing to replay yet. In the Stocky folder on the machine that runs it, load Vietnamese stocks with <code>pnpm archive:load-vn</code> (VN30 from DNSE, a few minutes) and, if you want crypto, <code>pnpm archive:load</code> (Binance, about 10 GB and hours). Reload this page when it finishes.",
     "firstTitle": "Start your first replay",
-    "firstBody": "Pick a symbol and a point in its history, then play it forward and trade as it unfolds, without knowing what comes next.",
+    "firstBody": "Start a session on a random stock that stays hidden, then play it forward and trade as it unfolds, without knowing what comes next.",
     "finishedTitle": "Finished: read-only",
     "finished": "Finished",
     "rename": "Rename",
@@ -2127,7 +2132,10 @@
     "importFileDone": "Imported {count, plural, one {# session} other {# sessions}}.",
     "importFileSkipped": "{count, plural, one {# was} other {# were}} left out: damaged, or on a symbol this site does not have.",
     "importFileOverLimit": "{count, plural, one {# was} other {# were}} left out: the most sessions kept is reached.",
-    "importFileBad": "That is not a Stocky Replay session file."
+    "importFileBad": "That is not a Stocky Replay session file.",
+    "dataNote": "{count} Vietnamese stocks (HOSE and HNX) with daily bars from {from} to {to}: {longest} years of history for the longest, about {typical} years for a typical stock.",
+    "warnTitle": "Your sessions are kept only in this browser.",
+    "warnBody": "Clearing the site data, using a private window, or opening the site in another browser or on another device loses them. Export your sessions to a file first (Export all sessions) and keep the file: Import sessions brings them back."
   },
   "TradeStats": {
     "exits": "Exits",

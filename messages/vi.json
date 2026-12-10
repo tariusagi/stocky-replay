@@ -2031,7 +2031,7 @@
     "resetTitle": "Đặt lại phiên",
     "resetWarning": "Thao tác này xoá mọi giao dịch, lệnh, hình vẽ và tiến độ, rồi bắt đầu lại từ một điểm mới. Tên, chỉ báo và kiểu biểu đồ được giữ nguyên.",
     "name": "Tên",
-    "defaultName": "Phát lại {symbol}",
+    "defaultName": "Phát lại ngẫu nhiên",
     "symbol": "Mã",
     "historyFrom": "dữ liệu từ {date}",
     "initialBalance": "Số dư ban đầu",
@@ -2062,7 +2062,12 @@
     "start": "Bắt đầu phát lại",
     "resetConfirm": "Đặt lại phiên",
     "finer": "Theo nến {base}",
-    "finerHint": "Nến được phát lại qua các nến {base} bên trong, nên mức giá nào chạm trước sẽ được tính. Với những ngày cũ không có dữ liệu này, áp dụng trường hợp xấu nhất."
+    "finerHint": "Nến được phát lại qua các nến {base} bên trong, nên mức giá nào chạm trước sẽ được tính. Với những ngày cũ không có dữ liệu này, áp dụng trường hợp xấu nhất.",
+    "noteTitle": "Mọi phiên đều được thiết lập giống nhau",
+    "noteStock": "Một cổ phiếu ngẫu nhiên trên {exchanges}, được ẩn cho đến khi bạn kết thúc phiên, có khối lượng trung bình ít nhất {volume} cổ phiếu mỗi ngày và chưa từng phát lại.",
+    "noteStart": "Ngày bắt đầu ngẫu nhiên; ngày được ẩn trong lúc phát lại.",
+    "noteBars": "Nến ngày, bắt đầu với {balance} ₫.",
+    "noteCosts": "Phí {fee}% cho mỗi giao dịch và thuế {tax}% khi bán."
   },
   "ReplaySessions": {
     "comment": "Nhận xét",
@@ -2083,7 +2088,7 @@
     "newSession": "+ Phiên mới",
     "emptyArchive": "Kho dữ liệu phát lại đang trống nên chưa có gì để phát lại. Trong thư mục Stocky trên máy đang chạy ứng dụng, nạp cổ phiếu Việt Nam bằng <code>pnpm archive:load-vn</code> (VN30 từ DNSE, vài phút) và, nếu cần tiền mã hoá, <code>pnpm archive:load</code> (Binance, khoảng 10 GB và vài giờ). Tải lại trang khi chạy xong.",
     "firstTitle": "Bắt đầu phiên phát lại đầu tiên",
-    "firstBody": "Chọn một mã và một thời điểm trong quá khứ, rồi cho giá chạy tiếp và giao dịch theo diễn biến, mà không biết trước điều gì sẽ xảy ra.",
+    "firstBody": "Bắt đầu một phiên trên một cổ phiếu ngẫu nhiên được ẩn danh, rồi cho giá chạy tiếp và giao dịch theo diễn biến, mà không biết trước điều gì sẽ xảy ra.",
     "finishedTitle": "Đã kết thúc: chỉ xem",
     "finished": "Đã kết thúc",
     "rename": "Đổi tên",
@@ -2127,7 +2132,10 @@
     "importFileDone": "Đã nhập {count} phiên.",
     "importFileSkipped": "{count} phiên bị bỏ qua: hỏng, hoặc thuộc mã mà trang này không có.",
     "importFileOverLimit": "{count} phiên bị bỏ qua: đã đạt số phiên tối đa.",
-    "importFileBad": "Đây không phải tệp phiên của Stocky Replay."
+    "importFileBad": "Đây không phải tệp phiên của Stocky Replay.",
+    "dataNote": "{count} cổ phiếu Việt Nam (HOSE và HNX) với nến ngày từ {from} đến {to}: lịch sử dài nhất {longest} năm, một cổ phiếu thông thường khoảng {typical} năm.",
+    "warnTitle": "Các phiên của bạn chỉ được lưu trong trình duyệt này.",
+    "warnBody": "Xoá dữ liệu trang web, dùng cửa sổ riêng tư, hoặc mở trang trên trình duyệt hay thiết bị khác sẽ làm mất chúng. Hãy xuất các phiên ra tệp trước (Xuất tất cả phiên) và giữ tệp đó: Nhập phiên sẽ khôi phục chúng."
   },
   "TradeStats": {
     "exits": "Cách thoát lệnh",

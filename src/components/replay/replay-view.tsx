@@ -63,6 +63,7 @@ import { ReplayEventDialog, type ReplayHit } from './replay-event-dialog';
 import { closedTradeLines, triggeredStopLine } from '@/lib/replay-hit-lines';
 import type { ChartPriceLine } from '../price-chart';
 import { type ReplaySetupInitial, ReplaySetupDialog } from './replay-setup-dialog';
+import { NewSessionDialog } from './new-session-dialog';
 import { createReplaySession, finishReplaySession, resetReplaySession } from '@/app/trade/replay/actions';
 import { ReplayStatsTable } from './trade-stats';
 import { ReviewCommentCard } from './review-comment-card';
@@ -1095,10 +1096,8 @@ export function ReplayView({
       />
 
       {cloning && (
-        <ReplaySetupDialog
+        <NewSessionDialog
           open
-          mode="create"
-          symbols={cloneSymbols}
           initial={cloneInitial}
           onClose={() => setCloning(false)}
           onSubmit={async (values) => {

@@ -585,7 +585,7 @@ function OpenPositionRow({
           </div>
         </div>
       ) : (
-        <div className="mt-1.5 flex items-end justify-between gap-2">
+        <div className="mt-1.5 flex flex-wrap items-end justify-between gap-2">
           <dl className="tabular grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-[11px]">
             <Level label={t('sl')} tone="down">
               {position.stopLoss === null ? <NoStopLoss /> : price(position.stopLoss, currency)}

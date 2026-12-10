@@ -25,7 +25,8 @@ import { durationText } from '@/lib/time-measure';
 import { type ReplayFillMode, type ReplaySymbolOption, barsReplayed, formatReplayTime } from '@/lib/replay';
 import type { TradingCosts } from '@stocky/db/pure';
 import { ConfirmDialog } from '../confirm-dialog';
-import { type ReplaySetupInitial, ReplaySetupDialog } from './replay-setup-dialog';
+import type { ReplaySetupInitial } from './replay-setup-dialog';
+import { NewSessionDialog } from './new-session-dialog';
 import { cloneName } from '@/lib/replay-clone';
 import { type Currency, CurrencyProvider } from '@/lib/currency';
 
@@ -93,6 +94,31 @@ const LOCK_ICON = (
     <path d="M8 11V7a4 4 0 018 0v4" />
   </svg>
 );
+
+const YEAR_MS = 365.25 * 86_400_000;
+
+/** What the site holds, and the warning that sessions live only in this browser. */
+function DataNotes({ symbols }: { symbols: readonly ReplaySymbolOption[] }) {
+  const t = useTranslations('ReplaySessions');
+  const locale = useLocale();
+  if (symbols.length === 0) return null;
+  const first = Math.min(...symbols.map((s) => s.firstTime));
+  const last = Math.max(...symbols.map((s) => s.lastTime));
+  const spans = symbols.map((s) => (s.lastTime - s.firstTime) / YEAR_MS).sort((a, b) => a - b);
+  const longest = Math.round(spans[spans.length - 1]!);
+  const typical = Math.round(spans[Math.floor(spans.length / 2)]!);
+  const month = new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return (
+    <div className="space-y-2.5">
+      <p className="rounded-inner border border-border-subtle bg-surface px-3.5 py-2.5 text-[13px] leading-relaxed text-text-muted">
+        {t('dataNote', { count: symbols.length, from: month.format(first), to: month.format(last), longest, typical })}
+      </p>
+      <p role="note" className="rounded-inner border border-down/30 bg-down-soft px-3.5 py-2.5 text-[13px] leading-relaxed text-down">
+        <strong className="font-semibold">{t('warnTitle')}</strong> {t('warnBody')}
+      </p>
+    </div>
+  );
+}
 
 /** The prompt behind Rename: one field, Enter to save. Shared with paper sessions. */
 export function RenameDialog({
@@ -511,6 +537,8 @@ export function ReplaySessionsView({
         </div>
       </header>
 
+      <DataNotes symbols={symbols} />
+
       {error && (
         <p role="alert" className="rounded-inner border border-down/30 bg-down-soft px-3 py-2 text-[13px] text-down">
           {error}
@@ -724,10 +752,8 @@ export function ReplaySessionsView({
       )}
 
       {creating && (
-        <ReplaySetupDialog
+        <NewSessionDialog
           open
-          mode="create"
-          symbols={symbols}
           {...(cloning ? { initial: cloning } : {})}
           onClose={() => {
             setCreating(false);
