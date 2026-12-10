@@ -53,7 +53,8 @@ interface ReplayOrderCardProps {
   dayReference?: number | null;
 }
 
-const TABS: OrderType[] = ['MARKET', 'LIMIT', 'STOP', 'STOP_LIMIT'];
+/** Only market orders are offered here: they fill at the next day's open. */
+const TABS: OrderType[] = ['MARKET'];
 
 /** A draft line's id and the level it stands for. */
 const DRAFT_LEVELS: Record<string, Level> = {
@@ -383,7 +384,7 @@ export function ReplayOrderCard({
         </span>
       </div>
       <div className="space-y-3 p-4">
-        <div className="flex border-b border-border-subtle" role="tablist" aria-label={orders('orderType')}>
+        {TABS.length > 1 && <div className="flex border-b border-border-subtle" role="tablist" aria-label={orders('orderType')}>
           {TABS.map((tab) => (
             <button
               key={tab}
@@ -399,7 +400,7 @@ export function ReplayOrderCard({
               {orders(`types.${tab}`)}
             </button>
           ))}
-        </div>
+        </div>}
         <p className="text-[12px] leading-relaxed text-text-subtle">{t(`hint.${type}`)}</p>
 
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">

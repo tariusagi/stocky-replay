@@ -25,19 +25,20 @@ function initialLocale(): Locale {
   } catch {
     // Blocked storage: the browser's language decides.
   }
-  return typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+  // Vietnamese unless the visitor chose English.
+  return 'vi';
 }
 
 if (typeof window !== 'undefined') installLocalApi();
 
 /** The language, the theme and the stores every screen of the replay needs, with a bar that holds the switches. */
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [locale, setLocale] = useState<Locale>('en');
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [locale, setLocale] = useState<Locale>('vi');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
     setLocale(initialLocale());
-    setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   }, []);
   useEffect(() => {
     setCurrentMessages(locale, MESSAGES[locale]);

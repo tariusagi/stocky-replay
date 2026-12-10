@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'Stocky Replay', template: '%s · Stocky Replay' },
-  description: 'Bar replay for stocks: practise trading on historical daily bars. Runs entirely in your browser.',
+  description: 'Phát lại nến ngày của cổ phiếu để luyện giao dịch trên dữ liệu lịch sử. Chạy hoàn toàn trong trình duyệt.',
 };
 
 export const viewport: Viewport = {
@@ -16,12 +16,12 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Applies the saved theme before first paint, so a light theme does not flash dark. */
-const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem('stocky-theme');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s);}catch(e){}})();`;
+/** Light unless the visitor chose dark: applied before first paint, so the theme does not flash. */
+const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem('stocky-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="vi" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
