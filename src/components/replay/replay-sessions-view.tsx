@@ -2,6 +2,7 @@
 
 import { DATE_LOCALES } from '@/i18n/locales';
 import { useLocale, useTranslations } from 'next-intl';
+import { downloadSessions, importSessionFile } from '@/local/session-transfer';
 import { calmarRatio, formatElapsed, replayCagr } from '@stocky/db/pure';
 import Link from 'next/link';
 import { useRouter } from '@/lib/use-router';
@@ -308,6 +309,29 @@ export function ReplaySessionsView({
   const [exported, setExported] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
   const [deletingPicked, setDeletingPicked] = useState(false);
+  const [fileMessage, setFileMessage] = useState<string | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  async function exportFile(): Promise<void> {
+    setError(null);
+    setFileMessage(null);
+    const count = await downloadSessions(picked.length > 0 ? picked.map((session) => session.id) : undefined);
+    if (count > 0) setFileMessage(t('exportFileDone', { count }));
+  }
+  async function importFile(file: File | undefined): Promise<void> {
+    if (!file) return;
+    setError(null);
+    setFileMessage(null);
+    const result = await importSessionFile(file).catch(() => null);
+    if (!result) {
+      setError(t('importFileBad'));
+      return;
+    }
+    const notes = [t('importFileDone', { count: result.imported })];
+    if (result.skipped > 0) notes.push(t('importFileSkipped', { count: result.skipped }));
+    if (result.overLimit > 0) notes.push(t('importFileOverLimit', { count: result.overLimit }));
+    setFileMessage(notes.join(' '));
+    router.refresh();
+  }
   // Only sessions still listed count (one deleted since it was ticked drops out).
   const picked = sorted.filter((session) => selected.has(session.id));
   const allPicked = sorted.length > 0 && picked.length === sorted.length;
@@ -499,6 +523,8 @@ export function ReplaySessionsView({
         </p>
       )}
 
+      {fileMessage && <p className="text-[13px] text-text-muted" role="status">{fileMessage}</p>}
+
       {sessions.length === 0 ? (
         <section className="rounded-card border border-border-subtle bg-surface p-8 text-center">
           <h2 className="text-[16px] font-semibold">{t('firstTitle')}</h2>
@@ -515,6 +541,24 @@ export function ReplaySessionsView({
         >
           {t('newSession')}
         </button>
+        <button
+          type="button"
+          onClick={() => fileInput.current?.click()}
+          className="rounded-inner border border-border-subtle bg-surface px-3 py-2 text-[12px] font-medium text-text-muted transition-colors hover:border-border-strong hover:text-text"
+        >
+          {t('importFile')}
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            void importFile(file);
+          }}
+        />
         {sessions.length > 0 && (
           <>
             <input
@@ -530,6 +574,13 @@ export function ReplaySessionsView({
             </span>
             {view === 'table' && (
               <>
+                <button
+                  type="button"
+                  onClick={() => void exportFile()}
+                  className="rounded-inner border border-border-subtle bg-surface px-3 py-2 text-[12px] font-medium text-text-muted transition-colors hover:border-border-strong hover:text-text"
+                >
+                  {picked.length > 0 ? t('exportFileCount', { count: picked.length }) : t('exportFileAll')}
+                </button>
                 <button
                   type="button"
                   onClick={() => void exportTrades()}

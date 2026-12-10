@@ -7,7 +7,7 @@ Bar replay for stocks, running entirely in the browser. Pick a symbol and a poin
 - **The same replay engine and chart** as Stocky: orders (market, limit, stop, stop-limit), stop loss and take profit, T+2 settlement for Vietnamese stocks, indicators, drawings, ideas on trades, statistics, review of a finished session.
 - English and Vietnamese.
 
-Sessions live only in the browser that made them. Clearing site data deletes them.
+Sessions live only in the browser that made them, and clearing site data deletes them. To keep them safe or move them to another browser, use **Export all sessions** (or tick some and export those) on the sessions list: it saves a `.json` file, and **Import sessions** adds the sessions of such a file back as new ones. A file holds the whole session (trades, drawings, ideas), including the symbol of a session whose symbol is still hidden.
 
 ## Develop
 

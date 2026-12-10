@@ -8,8 +8,9 @@ import type {
   ReplayWindow,
   TradingCosts,
 } from '@stocky/db/pure';
-import { ReplaySessionNotFoundError } from '@stocky/db/pure';
+import { MAX_REPLAY_SESSIONS, ReplaySessionNotFoundError } from '@stocky/db/pure';
 import { loadDaily, loadIndex, loadSeries } from './pack';
+import { freeName } from './session-file';
 import { type StoredSession, sessionsDb } from './sessions-db';
 
 /** Serialises the read-modify-write of a record, so two quick saves cannot lose each other's changes. */
@@ -207,6 +208,40 @@ export class LocalReplayRepository {
     });
   }
 
+  /** The stored rows of these sessions (all of them when none are named), for a file. */
+  async rows(ids?: readonly string[]): Promise<StoredSession[]> {
+    const all = await sessionsDb.all();
+    const wanted = ids ? new Set(ids) : null;
+    return all.filter((row) => wanted === null || wanted.has(row.id)).sort((a, b) => a.createdAt - b.createdAt);
+  }
+
+  /** Adds sessions from a file as new ones, with new ids and names that do not repeat a name in use. */
+  async importRows(rows: readonly StoredSession[], skippedAlready = 0): Promise<ImportResult> {
+    return exclusive(async () => {
+      const existing = await sessionsDb.all();
+      const taken = new Set(existing.map((row) => row.name));
+      const known = new Set((await loadIndex()).symbols.map((symbol) => symbol.id));
+      const result: ImportResult = { imported: 0, skipped: skippedAlready, overLimit: 0 };
+      let count = existing.length;
+      for (const row of rows) {
+        if (!known.has(row.symbolId)) {
+          result.skipped += 1;
+          continue;
+        }
+        if (count >= MAX_REPLAY_SESSIONS) {
+          result.overLimit += 1;
+          continue;
+        }
+        const name = freeName(row.name, taken);
+        taken.add(name);
+        await sessionsDb.put({ ...row, id: crypto.randomUUID(), name });
+        count += 1;
+        result.imported += 1;
+      }
+      return result;
+    });
+  }
+
   // ------------------------------------------------------------------ archive
 
   /** The symbols that can be replayed, with how far their history reaches: daily bars only. */
@@ -330,3 +365,12 @@ function lowerBound(bars: readonly Candle[], time: number): number {
 
 export const replayRepository = new LocalReplayRepository();
 export type { TradingCosts };
+
+/** Sessions of a file, kept as new ones (never over an existing one). */
+export interface ImportResult {
+  imported: number;
+  /** Not usable: damaged, or on a symbol this pack does not have. */
+  skipped: number;
+  /** Would have gone past the most sessions a browser may keep. */
+  overLimit: number;
+}
