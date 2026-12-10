@@ -10,6 +10,12 @@ Bar replay for stocks, running entirely in the browser. Pick a symbol and a poin
 
 Sessions live only in the browser that made them, and clearing site data deletes them. To keep them safe or move them to another browser, use **Export all sessions** (or tick some and export those) on the sessions list: it saves a `.json` file, and **Import sessions** adds the sessions of such a file back as new ones. A file holds the whole session (trades, drawings, ideas), including the symbol of a session whose symbol is still hidden.
 
+## Video guide
+
+A 30-second walkthrough in Vietnamese: a new session, replaying, a market order, adjusting the risk, stop loss and target, partial profit, trailing the stop, closing the position, the statistics and back to the list.
+
+[![Watch the 30-second guide](media/guide-poster.png)](media/stocky-replay-guide.mp4)
+
 ## Develop
 
 ```bash
