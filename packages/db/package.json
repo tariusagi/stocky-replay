@@ -1,0 +1,15 @@
+{
+  "name": "@stocky/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./pure": "./src/pure.ts"
+  },
+  "dependencies": {
+    "@stocky/core": "workspace:*",
+    "@stocky/indicators": "workspace:*",
+    "decimal.js": "^10.6.0"
+  }
+}

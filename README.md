@@ -1,0 +1,47 @@
+# Stocky Replay
+
+Bar replay for stocks, running entirely in the browser. Pick a symbol and a point in its history, play it forward one daily bar at a time, and trade with virtual cash without knowing what comes next. It is the bar-replay part of [Stocky](https://stockyinvest.com), made static so it can be hosted anywhere, GitHub Pages included.
+
+- **No server, no login, no database.** The bars are static files; sessions are saved in your browser (IndexedDB) and settings in localStorage.
+- **Daily bars** for every symbol of the pack, with weekly bars built from them. VN-Index is there for the relative-strength pane.
+- **The same replay engine and chart** as Stocky: orders (market, limit, stop, stop-limit), stop loss and take profit, T+2 settlement for Vietnamese stocks, indicators, drawings, ideas on trades, statistics, review of a finished session.
+- English and Vietnamese.
+
+Sessions live only in the browser that made them. Clearing site data deletes them.
+
+## Develop
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:3100
+pnpm test
+pnpm build        # static site in out/
+```
+
+The site needs the data pack in `public/data` (see below). For a build served under a path (as GitHub Pages does), set `NEXT_PUBLIC_BASE_PATH=/stocky-replay`.
+
+## The data pack
+
+```
+public/data/
+  index.json          the symbols (id, name, currency, tick size, first and last bar)
+  bars/<symbol>.json  one symbol's daily bars, as columns
+  vnindex.json        VN-Index daily bars
+  trading-days.json   the Vietnamese trading calendar (for T+2 settlement)
+```
+
+It is built from Stocky's database; nothing in the site reads the database:
+
+```bash
+DATABASE_URL=postgresql://... pnpm pack:export
+```
+
+A symbol's file is fetched when a session on it is opened, and the browser caches it.
+
+## Deploy
+
+Pushing to `main` builds the site and publishes it with GitHub Actions (`.github/workflows/pages.yml`). In the repository's settings, Pages must have **Source: GitHub Actions**.
+
+## Where the code comes from
+
+`src/` and `packages/` are copied from Stocky's web app and packages (`@stocky/core`, `@stocky/indicators`, and the pure parts of `@stocky/db`: money, paper trading, the replay engine). What differs is in `src/local/` and the pages: the server's database calls are answered in the browser (`src/local/repository.ts`, `src/local/api.ts`).

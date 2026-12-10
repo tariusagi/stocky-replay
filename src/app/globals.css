@@ -1,0 +1,435 @@
+@import 'tailwindcss';
+
+/**
+ * Design tokens.
+ *
+ * Dark is the default — it is what traders use and what TradingView ships — but
+ * both themes are first-class. The palette follows the supplied reference: a
+ * violet primary, soft rounded surfaces, low-contrast borders and a lot of
+ * breathing room.
+ *
+ * Up/down colours are deliberately NOT plain red/green: the pair below stays
+ * distinguishable for the ~8% of men with red-green colour blindness, because a
+ * price app that encodes its single most important signal in hue alone is
+ * unreadable for them. Direction is always reinforced by an arrow glyph and a
+ * sign, never colour on its own.
+ */
+@theme {
+  --color-violet-50: #f3f0ff;
+  --color-violet-100: #e9e3ff;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c5cfc;
+  --color-violet-700: #6d47e8;
+
+  --radius-card: 1rem;
+  --radius-inner: 0.75rem;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', monospace;
+}
+
+:root {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-band: #f7f7fa;
+  --border: #ebebf0;
+  --border-strong: #dededf;
+  --text: #17171c;
+  --text-muted: #71717f;
+  --text-subtle: #9a9aa8;
+
+  --primary: #7c5cfc;
+  --primary-hover: #6d47e8;
+  --primary-fg: #ffffff;
+  --primary-soft: #f3f0ff;
+
+  --up: #0d9f6e;
+  --up-soft: #e6f6f0;
+  --down: #e0525f;
+  --down-soft: #fdeef0;
+  --warning: #b45309;
+
+  --grid: #ededf2;
+  --shadow-card: 0 1px 2px rgb(16 16 24 / 0.04), 0 1px 3px rgb(16 16 24 / 0.03);
+}
+
+/* Dark is the default, applied whenever the user has not explicitly asked for light. */
+:root:not([data-theme='light']) {
+  --bg: #0a0a0f;
+  --surface: #131319;
+  --surface-raised: #1a1a22;
+  --surface-band: #1a1a22;
+  --border: #24242e;
+  --border-strong: #32323e;
+  --text: #f4f4f7;
+  --text-muted: #9a9aaa;
+  --text-subtle: #6b6b7d;
+
+  --primary: #8b5cf6;
+  --primary-hover: #a78bfa;
+  --primary-fg: #ffffff;
+  --primary-soft: #1e1a33;
+
+  --up: #2dd4a0;
+  --up-soft: #10241f;
+  --down: #f4737f;
+  --down-soft: #2a1519;
+  --warning: #f5b84a;
+
+  --grid: #1e1e28;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+/* Explicit light selection wins over the dark default. */
+:root[data-theme='light'] {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-band: #f7f7fa;
+  --border: #ebebf0;
+  --border-strong: #dededf;
+  --text: #17171c;
+  --text-muted: #71717f;
+  --text-subtle: #9a9aa8;
+
+  --primary: #7c5cfc;
+  --primary-hover: #6d47e8;
+  --primary-fg: #ffffff;
+  --primary-soft: #f3f0ff;
+
+  --up: #0d9f6e;
+  --up-soft: #e6f6f0;
+  --down: #e0525f;
+  --down-soft: #fdeef0;
+
+  --grid: #ededf2;
+  --shadow-card: 0 1px 2px rgb(16 16 24 / 0.04), 0 1px 3px rgb(16 16 24 / 0.03);
+}
+
+/*
+ * A theme scoped to one element, whatever the page's own theme is: the diary's chart snapshot is drawn inside an off-screen wrapper carrying
+ * data-snapshot-theme, so the picture comes out in the theme the writer picked and not the one the app is in. The tokens are the same ones
+ * as above, set on the wrapper itself, so every utility class (they read the variables) and every chart (it reads them off its container)
+ * inside takes them.
+ */
+[data-snapshot-theme='light'] {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-band: #f7f7fa;
+  --border: #ebebf0;
+  --border-strong: #dededf;
+  --text: #17171c;
+  --text-muted: #71717f;
+  --text-subtle: #9a9aa8;
+
+  --primary: #7c5cfc;
+  --primary-hover: #6d47e8;
+  --primary-fg: #ffffff;
+  --primary-soft: #f3f0ff;
+
+  --up: #0d9f6e;
+  --up-soft: #e6f6f0;
+  --down: #e0525f;
+  --down-soft: #fdeef0;
+  --warning: #b45309;
+
+  --grid: #ededf2;
+  color-scheme: light;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+[data-snapshot-theme='dark'] {
+  --bg: #0a0a0f;
+  --surface: #131319;
+  --surface-raised: #1a1a22;
+  --surface-band: #1a1a22;
+  --border: #24242e;
+  --border-strong: #32323e;
+  --text: #f4f4f7;
+  --text-muted: #9a9aaa;
+  --text-subtle: #6b6b7d;
+
+  --primary: #8b5cf6;
+  --primary-hover: #a78bfa;
+  --primary-fg: #ffffff;
+  --primary-soft: #1e1a33;
+
+  --up: #2dd4a0;
+  --up-soft: #10241f;
+  --down: #f4737f;
+  --down-soft: #2a1519;
+  --warning: #f5b84a;
+
+  --grid: #1e1e28;
+  color-scheme: dark;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-band: var(--surface-band);
+  --color-border-subtle: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-up: var(--up);
+  --color-up-soft: var(--up-soft);
+  --color-down: var(--down);
+  --color-down-soft: var(--down-soft);
+  --color-warning: var(--warning);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prices change constantly; tabular figures stop the layout jittering per tick. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Brief flash on a price change, so a moving number is noticeable without being loud. */
+@keyframes flash-up {
+  0% {
+    background-color: color-mix(in srgb, var(--up) 22%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down {
+  0% {
+    background-color: color-mix(in srgb, var(--down) 22%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.flash-up {
+  animation: flash-up 0.6s ease-out;
+}
+
+.flash-down {
+  animation: flash-down 0.6s ease-out;
+}
+
+/* A notification pops up from the bottom with a small overshoot, so it is seen. */
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-up,
+  .flash-down {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/*
+ * Cursor feedback over a chart's order and position lines. lightweight-charts
+ * sets its own crosshair cursor on its canvases, hence the !important.
+ */
+.chart-cursor-pointer,
+.chart-cursor-pointer * {
+  cursor: pointer !important;
+}
+.chart-cursor-drag,
+.chart-cursor-drag * {
+  cursor: ns-resize !important;
+}
+.chart-cursor-move,
+.chart-cursor-move * {
+  cursor: move !important;
+}
+
+/* An opacity slider: a thin track painted by the colour it applies to (see OpacitySlider), with a round thumb in the primary colour. */
+.opacity-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--opacity-track);
+  outline: none;
+  cursor: pointer;
+}
+.opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+}
+.opacity-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+}
+.opacity-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+/* The page's middle column, with the right-hand panel beside it on a wide screen. A route without a panel leaves its column empty,
+   so the page takes the whole width. */
+.page-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+}
+/* An empty column takes no track, so the page's own column keeps its place beside a column that has panes. */
+.page-columns > :empty {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .page-columns:has(> .side-panel-column:not(:empty)) {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .page-columns:has(> .left-panel-column:not(:empty)) {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .page-columns:has(> .left-panel-column:not(:empty)):has(> .side-panel-column:not(:empty)) {
+    grid-template-columns: 260px minmax(0, 1fr) 300px;
+  }
+}
+
+/* The view loader (components/view-loading-overlay.tsx): two rounded arcs, one up-green and one down-red, that grow and shrink
+   as the ring turns, and the same ring at rest for a reader who asks for less motion. */
+@keyframes stocky-arc {
+  0% {
+    stroke-dasharray: 1 120;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 58 62;
+    stroke-dashoffset: -30;
+  }
+  100% {
+    stroke-dasharray: 1 120;
+    stroke-dashoffset: -120;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stocky-loader-arc {
+    animation-duration: 3.2s;
+  }
+  .stocky-loader-spin {
+    animation-duration: 4s;
+  }
+}
+
+/* Quicky's column: a phone's width, centred on a larger screen. The Pro pages never use it; the bars and sheets of Quicky are fixed to it
+   (see components/quicky). Kept as a class rather than a utility, so no page-level wrapper of the Pro layout caps its width here. */
+.quicky-column {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* The chat reads like a chat app's: on a wider screen its column grows to a comfortable reading width, and so does its composer. */
+.quicky-column:has(.quicky-wide),
+.quicky-column-wide {
+  max-width: 768px;
+}
+
+/*
+ * A replay's flat panes: the cards of the side panes and the chart lose their corners and outlines (a divider runs between
+ * neighbours instead). Scoped to the replay layout's `flat-panes` grid, so no other page changes.
+ */
+.flat-panes > aside > .rounded-card,
+.flat-panes > aside > div > .rounded-card,
+.flat-panes > div > .rounded-card,
+.flat-panes > div > div > .rounded-card {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Confirm pulses slowly, all the time an order is being set up, so it is the thing to look at. */
+@keyframes confirm-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--up); }
+  50% { box-shadow: 0 0 0 4px var(--up); }
+}
+.confirm-pulse {
+  animation: confirm-pulse 1.4s ease-in-out infinite;
+}

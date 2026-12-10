@@ -1,0 +1,34 @@
+{
+  "name": "stocky-replay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "pack:export": "tsx scripts/export-pack.ts"
+  },
+  "dependencies": {
+    "@stocky/core": "workspace:*",
+    "@stocky/db": "workspace:*",
+    "@stocky/indicators": "workspace:*",
+    "lightweight-charts": "^5.2.1",
+    "next": "^16.4.6",
+    "next-intl": "4.14.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.20.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1",
+    "postgres": "^3.4.9"
+  }
+}
